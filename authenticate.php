@@ -13,7 +13,10 @@ if ($user && password_verify($password, $user['password'])) {
     $_SESSION['username'] = $user['username'];
     header("Location: dashboard.php");
 }   else {
-    echo "Invalid username or password <br><br>";
-    echo "<a href='login.php'>Back To Login</a>";
+    $_SESSION['error'] = "Invalid username or password";
+    header("Location: login.php");
+    exit();
+    //echo "Invalid username or password <br><br>";
+    //echo "<a href='login.php'>Back To Login</a>";
 }
 ?>
